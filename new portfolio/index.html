@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Sajidur Rahman — Digital Marketer, Designer & IT Consultant. Crafting digital experiences with strategy, creativity & precision."/>
+<meta name="keywords" content="Digital Marketing, Web Design, IT Consultant, Portfolio"/>
+<meta name="author" content="Sajidur Rahman"/>
+<meta property="og:title" content="Sajidur Rahman — Portfolio"/>
+<meta property="og:description" content="Digital Marketer, Designer & IT Consultant"/>
+<meta property="og:image" content="profile.jpeg"/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#1a6b4a"/>
+<title>Sajidur Rahman — Portfolio</title>
+<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%231a6b4a' font-weight='bold'>SR</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede7d9;
+    --accent: #1a6b4a;
+    --accent2: #c9a84c;
+    --muted: #7a7264;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 60px;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 3px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent);
+    display: block;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--muted);
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 32px;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #144f38; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 14px 32px;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(26,107,74,0.1) 0%, transparent 60%);
+  }
+  .hero-image-wrap {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(15%) contrast(1.05);
+    opacity: 0;
+    animation: imgReveal 1.2s 0.4s forwards;
+  }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,107,74,0.18) 0%, transparent 60%);
+    mix-blend-mode: multiply;
+  }
+  .hero-number {
+    position: absolute;
+    bottom: 40px; right: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .scroll-line {
+    width: 48px; height: 1px;
+    background: var(--muted);
+    animation: scrollLine 2s 1.5s infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { width: 48px; }
+    50% { width: 24px; }
+  }
+
+  /* ABOUT */
+  .section { padding: 120px 60px; }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .about-heading em { color: var(--accent); font-style: italic; }
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-top: 28px;
+  }
+  .about-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .detail-item { }
+  .detail-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 4px;
+  }
+  .detail-value {
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 120px 60px;
+  }
+  .skills-section .section-label { color: var(--accent2); }
+  .skills-section .section-label::after { background: var(--accent2); }
+  .skills-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 70px;
+  }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .skill-card {
+    padding: 40px 36px;
+    border: 1px solid rgba(245,240,232,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .skill-card:hover { background: rgba(245,240,232,0.04); }
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .skill-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: var(--paper);
+  }
+  .skill-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 2;
+  }
+  .skill-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--accent2);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3px 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 3px 2px;
+    border-radius: 2px;
+  }
+
+  /* EXPERIENCE */
+  .experience-section { background: var(--cream); padding: 120px 60px; }
+  .exp-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
+  .exp-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    position: sticky;
+    top: 120px;
+  }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(13,13,13,0.1);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    position: relative;
+    transition: padding-left 0.3s;
+  }
+  .exp-item:hover { padding-left: 12px; }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .exp-item:hover::before { width: 3px; }
+  .exp-year {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  .exp-company {
+    font-size: 0.82rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .exp-desc {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  .education-section { padding: 120px 60px; }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+  .edu-card {
+    padding: 50px 40px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .edu-card:hover { transform: translateY(-6px); }
+  .edu-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -10px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 7rem;
+    color: rgba(13,13,13,0.04);
+    line-height: 1;
+  }
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .edu-year {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-section { background: var(--ink); padding: 120px 60px; color: var(--paper); }
+  .cert-section .section-label { color: var(--accent2); }
+  .cert-section .section-label::after { background: var(--accent2); }
+  .cert-marquee-wrap { overflow: hidden; margin-top: 50px; }
+  .cert-marquee {
+    display: flex;
+    gap: 40px;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .cert-marquee:hover { animation-play-state: paused; }
+  .cert-pill {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 20px 32px;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: background 0.3s;
+  }
+  .cert-pill:hover { background: rgba(245,240,232,0.1); }
+  .cert-dot { width: 8px; height: 8px; background: var(--accent2); border-radius: 50%; flex-shrink: 0; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ACTIVITIES */
+  .activities-section { padding: 120px 60px; background: var(--cream); }
+  .activities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 60px; }
+  .activity-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .activity-icon {
+    width: 48px; height: 48px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .activity-text h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .activity-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .contact-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+  }
+  .contact-heading span { color: var(--accent); }
+  .contact-subtext {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 1rem;
+    padding: 24px 28px;
+    background: var(--cream);
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-link::after {
+    content: '→';
+    position: absolute;
+    right: 28px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+  }
+  .contact-link:hover { background: var(--ink); color: var(--paper); transform: translateX(6px); }
+  .contact-link:hover::after { opacity: 1; transform: translateX(0); }
+  .contact-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .contact-detail-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .contact-link:hover .contact-detail-label { color: var(--accent2); }
+  .contact-detail-value { font-size: 0.92rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--paper);
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.35);
+    letter-spacing: 0.1em;
+  }
+  .footer-accent {
+    font-size: 0.75rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes imgReveal {
+    from { opacity: 0; transform: scale(1.04); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Noise grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 140px 24px 60px; justify-content: flex-start; }
+    .hero-right { height: 55vw; }
+    .hero-image-wrap { clip-path: none; }
+    .section, .skills-section, .experience-section, .education-section,
+    .cert-section, .activities-section, .contact-section { padding: 80px 24px; }
+    .about-grid, .exp-grid, .contact-section { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid, .edu-grid, .activities-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SR</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Digital Marketer · Designer · IT Consultant</div>
+    <h1 class="hero-name">Sajidur<br><span>Rahman</span></h1>
+    <p class="hero-tagline">Crafting digital experiences with<br>strategy, creativity & precision.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Connect</a>
+      <a href="#experience" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <img src="profile.jpeg" alt="Sajidur Rahman" />
+      <div class="hero-image-overlay"></div>
+    </div>
+    <div class="hero-number">01</div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-heading reveal">Passionate about <em>innovation</em> & digital excellence.</h2>
+      <p class="about-text reveal reveal-delay-1">
+        I'm a Computer Science & Engineering student at Metropolitan University, Bangladesh, with a strong foundation in digital marketing, graphic design, and IT strategy. I bring creative energy and analytical thinking to every project I touch.
+      </p>
+      <p class="about-text reveal reveal-delay-2">
+        Whether it's crafting compelling campaigns, designing brand visuals, or consulting on digital strategy — I thrive at the intersection of technology and creativity.
+      </p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="about-details">
+        <div class="detail-item">
+          <div class="detail-label">Date of Birth</div>
+          <div class="detail-value">28 November 2003</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Nationality</div>
+          <div class="detail-value">Bangladeshi</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Blood Group</div>
+          <div class="detail-value">O+</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Religion</div>
+          <div class="detail-value">Islam</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Location</div>
+          <div class="detail-value">Syedpur, Sylhet, BD</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Phone</div>
+          <div class="detail-value">01637905783</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">What I Do</div>
+  <h2 class="skills-heading reveal">Skills &<br>Expertise</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">🎨</span>
+      <h3 class="skill-title">Design</h3>
+      <ul class="skill-list">
+        <li><span class="skill-tag">Adobe Photoshop</span></li>
+        <li><span class="skill-tag">Adobe Illustrator</span></li>
+        <li><span class="skill-tag">Brand Design</span></li>
+        <li><span class="skill-tag">Visual Communication</span></li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">📈</span>
+      <h3 class="skill-title">Digital Marketing</h3>
+      <ul class="skill-list">
+        <li><span class="skill-tag">Campaign Strategy</span></li>
+        <li><span class="skill-tag">Performance Metrics</span></li>
+        <li><span class="skill-tag">Content Marketing</span></li>
+        <li><span class="skill-tag">Client Relations</span></li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon">💼</span>
+      <h3 class="skill-title">Productivity & Tools</h3>
+      <ul class="skill-list">
+        <li><span class="skill-tag">MS Word</span></li>
+        <li><span class="skill-tag">MS Excel</span></li>
+        <li><span class="skill-tag">MS PowerPoint</span></li>
+        <li><span class="skill-tag">Event Management</span></li>
+      </ul>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🌐</span>
+      <h3 class="skill-title">Languages</h3>
+      <ul class="skill-list">
+        <li><span class="skill-tag">English (Proficient)</span></li>
+        <li><span class="skill-tag">Bangla (Native)</span></li>
+        <li><span class="skill-tag">Hindi/Urdu (Conversational)</span></li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">🖥️</span>
+      <h3 class="skill-title">IT Consultancy</h3>
+      <ul class="skill-list">
+        <li><span class="skill-tag">Tech Strategy</span></li>
+        <li><span class="skill-tag">Digital Solutions</span></li>
+        <li><span class="skill-tag">Problem Solving</span></li>
+        <li><span class="skill-tag">Team Collaboration</span></li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon">🏆</span>
+      <h3 class="skill-title">Soft Skills</h3>
+      <ul class="skill-list">
+        <li><span class="skill-tag">Leadership</span></li>
+        <li><span class="skill-tag">Continuous Learning</span></li>
+        <li><span class="skill-tag">Creative Thinking</span></li>
+        <li><span class="skill-tag">Teamwork</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-label">Experience</div>
+  <div class="exp-grid">
+    <div>
+      <h2 class="exp-heading reveal">Work<br>History</h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-year">2023 —<br>Present</div>
+        <div>
+          <div class="exp-role">Digital Marketing Associate</div>
+          <div class="exp-company">Global Course LTD · Part-Time</div>
+          <div class="exp-desc">
+            Developed and executed tailored digital marketing strategies for diverse clients. Managed end-to-end campaigns, analyzed KPIs and performance metrics, and continuously optimized initiatives for better results. Collaborated with cross-functional teams to enhance service delivery and client satisfaction.
+          </div>
+        </div>
+      </div>
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-year">2023 —<br>2024</div>
+        <div>
+          <div class="exp-role">Designer, Executive Committee</div>
+          <div class="exp-company">Metropolitan University Sports Club (MUSC)</div>
+          <div class="exp-desc">
+            Served as the official designer for MUSC's Executive Committee. Created visual assets, event collateral, and branding materials. Applied event management skills to coordinate university-level sports and cultural events.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education-section" id="education">
+  <div class="section-label">Education</div>
+  <div class="edu-grid">
+    <div class="edu-card reveal" data-num="01">
+      <div class="edu-school">Metropolitan University, BD</div>
+      <div class="edu-degree">B.Sc. in Computer Science & Engineering</div>
+      <div class="edu-year">Currently Ongoing</div>
+    </div>
+    <div class="edu-card reveal reveal-delay-1" data-num="02">
+      <div class="edu-school">Madan Mohan College, BD</div>
+      <div class="edu-degree">Higher Secondary Certificate (HSC) — Science</div>
+      <div class="edu-year">Graduated 2021</div>
+    </div>
+    <div class="edu-card reveal reveal-delay-2" data-num="03">
+      <div class="edu-school">Al-Amin Jamia Islamia High School, BD</div>
+      <div class="edu-degree">Secondary School Certificate (SSC) — Science</div>
+      <div class="edu-year">Graduated 2019</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="cert-section" id="certifications">
+  <div class="section-label">Certifications & Training</div>
+  <div class="cert-marquee-wrap">
+    <div class="cert-marquee">
+      <div class="cert-pill"><span class="cert-dot"></span>Advanced Adobe Illustrator Training</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Advanced Adobe Photoshop Training</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Microsoft Office Suite Proficiency</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Digital Marketing Certification Program</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Digital Marketing Strategy — SkillUp</div>
+      <!-- Repeat for seamless loop -->
+      <div class="cert-pill"><span class="cert-dot"></span>Advanced Adobe Illustrator Training</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Advanced Adobe Photoshop Training</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Microsoft Office Suite Proficiency</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Digital Marketing Certification Program</div>
+      <div class="cert-pill"><span class="cert-dot"></span>Digital Marketing Strategy — SkillUp</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities-section">
+  <div class="section-label">Extracurricular</div>
+  <div class="activities-grid">
+    <div class="activity-item reveal">
+      <div class="activity-icon">🎯</div>
+      <div class="activity-text">
+        <h4>IT & Design Workshops</h4>
+        <p>Actively participated in workshops that enhanced practical design and technical skills, staying current with industry trends.</p>
+      </div>
+    </div>
+    <div class="activity-item reveal reveal-delay-1">
+      <div class="activity-icon">🌍</div>
+      <div class="activity-text">
+        <h4>Community Digital Projects</h4>
+        <p>Contributed to community initiatives focused on digital design and educational outreach programs.</p>
+      </div>
+    </div>
+    <div class="activity-item reveal reveal-delay-2">
+      <div class="activity-icon">⚽</div>
+      <div class="activity-text">
+        <h4>Sports — Cricket & Football</h4>
+        <p>Recognized as a good performer in outdoor sports, particularly cricket and football, demonstrating teamwork and discipline.</p>
+      </div>
+    </div>
+    <div class="activity-item reveal reveal-delay-3">
+      <div class="activity-icon">🎪</div>
+      <div class="activity-text">
+        <h4>Event Management</h4>
+        <p>Skilled in planning and executing events, with hands-on experience from university-level sports and cultural events at MUSC.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <div class="section-label">Get In Touch</div>
+    <h2 class="contact-heading reveal">Let's<br>Work<br><span>Together.</span></h2>
+    <p class="contact-subtext reveal reveal-delay-1">Open to opportunities in Digital Marketing,<br>Design & IT Consultancy.</p>
+  </div>
+  <div class="contact-info">
+    <a href="mailto:sajidurrahman1064@gmail.com" class="contact-link reveal">
+      <span class="contact-icon">✉️</span>
+      <div>
+        <div class="contact-detail-label">Email</div>
+        <div class="contact-detail-value">sajidurrahman1064@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+8801637905783" class="contact-link reveal reveal-delay-1">
+      <span class="contact-icon">📞</span>
+      <div>
+        <div class="contact-detail-label">Phone</div>
+        <div class="contact-detail-value">+880 1637-905783</div>
+      </div>
+    </a>
+    <div class="contact-link reveal reveal-delay-2" style="cursor:default;">
+      <span class="contact-icon">📍</span>
+      <div>
+        <div class="contact-detail-label">Location</div>
+        <div class="contact-detail-value">Syedpur, Majortila, Sylhet, Bangladesh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sajidur Rahman</div>
+  <div class="footer-copy">© <span id="year"></span> — All rights reserved</div>
+  <div class="footer-accent">Sylhet, Bangladesh</div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .skill-card, .contact-link').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    cursor.style.background = 'var(--accent2)';
+    ring.style.opacity = '0';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursor.style.background = 'var(--accent)';
+    ring.style.opacity = '0.6';
+  });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
